@@ -125,14 +125,14 @@ function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i
 function check(){heard='Mendengarkan...';draw();listen(list=>{const t=norm(target),sc=Math.max(...list.map(x=>{const y=norm(x);return Math.round(100*(1-dist(t,y)/Math.max(t.length,y.length,1)))}));
 log(0,3);if(sc>=80){S.xp+=5;log(5,3)}save();heard=`Terdengar: ${list[0]}. Cocok ${sc}%. ${sc>=80?'Bagus!':'Dengarkan contohnya, ucapkan pelan per suku kata.'}`;if(page==='talk'&&!Q)draw()})}
 const PROXY='https://kitsune-ai.jalmorohadi.workers.dev';
-async function gemini(prompt){const r=await fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
-if(!r.ok)throw new Error(r.status===429?'Kuota gratis lagi habis. Coba lagi nanti.':'Server AI menolak (kode '+r.status+').');
+async function gemini(prompt){let r;try{r=await fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})})}
+catch(e){throw new Error('Tidak bisa menghubungi server AI. Cek internet dan alamat ASAL di Worker.')}
+if(!r.ok)throw new Error(r.status===429?'Kuota gratis lagi habis. Coba lagi nanti.':r.status===403?'Ditolak (403). Cek alamat ASAL di Worker dan kunci Gemini.':'Server AI menolak (kode '+r.status+').');
 const d=await r.json();return JSON.parse(d.candidates[0].content.parts.map(p=>p.text||'').join(''))}
 async function send(text){text=text.trim();if(!text||busy)return;chat.push({me:1,text});busy=1;draw();
-try{const ai=await window.claude?.use('sample');
-const prompt=(`Kamu guru bahasa Jepang yang ramah untuk pemula (N5) asal Indonesia. Lanjutkan obrolan dengan kalimat Jepang pendek. Jika pesan terakhir murid salah, koreksi singkat dalam bahasa Indonesia, jika benar isi koreksi dengan "". Balas HANYA JSON {"jp":"","romaji":"","arti":"","koreksi":""}.\nObrolan:\n`+chat.slice(-10).map(m=>(m.me?'Murid: ':'Guru: ')+m.text).join('\n'));
-const o=ai?await ai.json(prompt,{cache:false}):await gemini(prompt);
-chat.push({text:o.jp,o});say(o.jp)}catch(e){chat.push({text:'AI tidak bisa dipakai saat ini. '+(e?.message||'')})}
+try{const prompt=(`Kamu guru bahasa Jepang yang ramah untuk pemula (N5) asal Indonesia. Lanjutkan obrolan dengan kalimat Jepang pendek. Jika pesan terakhir murid salah, koreksi singkat dalam bahasa Indonesia, jika benar isi koreksi dengan "". Balas HANYA JSON {"jp":"","romaji":"","arti":"","koreksi":""}.\nObrolan:\n`+chat.filter(m=>!m.err).slice(-10).map(m=>(m.me?'Murid: ':'Guru: ')+m.text).join('\n'));
+const o=await gemini(prompt);
+chat.push({text:o.jp,o});say(o.jp)}catch(e){chat.push({err:1,text:'AI tidak bisa dipakai saat ini. '+(e?.message||'')})}
 busy=0;if(page==='talk'&&!Q)draw()}
 VIEW.talk=()=>`<h1>Talk</h1><div class="box"><b>Latihan pelafalan</b><select onchange="target=this.value;heard='';draw()">${['あ','い','う','え','お',...VOC.flatMap(v=>v[1].map(x=>x[0]))].map(c=>`<option value="${c}" ${c===target?'selected':''}>${c} (${esc(ALL[c])})</option>`).join('')}</select><div class="row">${btn('Dengar contoh','say(target)','')}${btn('Rekam ucapanku','check()','pri')}</div><p>${esc(heard)}</p></div>
 <div class="box"><b>Ngobrol dengan guru</b>${chat.map((m,i)=>`<p class="msg"><b>${m.me?'Kamu':'Guru'}:</b> ${esc(m.text)}${m.o?`\n${esc(m.o.romaji)}\n${esc(m.o.arti)}${m.o.koreksi?'\nKoreksi: '+esc(m.o.koreksi):''}\n<button onclick="say(chat[${i}].text)">Putar</button>`:''}</p>`).join('')||'<p>Sapa dengan こんにちは, atau tulis pertanyaan dalam bahasa Indonesia.</p>'}${busy?'<p>Guru sedang menjawab...</p>':''}
