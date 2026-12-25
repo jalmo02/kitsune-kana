@@ -36,14 +36,19 @@ const $=s=>document.querySelector(s),W=s=>s.split(' ').map(x=>x.split(':'));
 const kata=s=>[...s].map(c=>String.fromCharCode(c.charCodeAt(0)+96)).join('');
 const BASE=['あ:a い:i う:u え:e お:o','か:ka き:ki く:ku け:ke こ:ko','さ:sa し:shi す:su せ:se そ:so','た:ta ち:chi つ:tsu て:te と:to','な:na に:ni ぬ:nu ね:ne の:no','は:ha ひ:hi ふ:fu へ:he ほ:ho','ま:ma み:mi む:mu め:me も:mo','や:ya ゆ:yu よ:yo','ら:ra り:ri る:ru れ:re ろ:ro','わ:wa を:wo ん:n'].map(W);
 const DAK=['が:ga ぎ:gi ぐ:gu げ:ge ご:go','ざ:za じ:ji ず:zu ぜ:ze ぞ:zo','だ:da ぢ:ji づ:zu で:de ど:do','ば:ba び:bi ぶ:bu べ:be ぼ:bo','ぱ:pa ぴ:pi ぷ:pu ぺ:pe ぽ:po'].map(W);
-const YOON=W('き:ky し:sh ち:ch に:ny ひ:hy み:my り:ry ぎ:gy じ:j び:by ぴ:py').map(([c,r])=>['ゃ:a','ゅ:u','ょ:o'].map(y=>{const[s,v]=y.split(':');return[c+s,r+v]}));
+const YOON=W('き:ky し:sh ち:ch に:ny ひ:hy み:my り:ry ぎ:gy じ:j ぢ:j び:by ぴ:py').map(([c,r])=>['ゃ:a','ゅ:u','ょ:o'].map(y=>{const[s,v]=y.split(':');return[c+s,r+v]}));
 const SETS={hira:[['Dasar (gojūon)',BASE],['Dakuten dan handakuten',DAK],['Bunyi gabungan (yōon)',YOON]]};
 SETS.kata=SETS.hira.map(([t,g])=>[t,g.map(r=>r.map(([c,x])=>[kata(c),x]))]);
-SETS.kanji=[['Angka',[W('一:satu(ichi) 二:dua(ni) 三:tiga(san) 四:empat(yon) 五:lima(go)'),W('六:enam(roku) 七:tujuh(nana) 八:delapan(hachi) 九:sembilan(kyuu) 十:sepuluh(juu)')]],['Alam dan orang',[W('日:matahari(hi) 月:bulan(tsuki) 火:api(hi) 水:air(mizu) 木:pohon(ki)'),W('人:orang(hito) 口:mulut(kuchi) 山:gunung(yama) 川:sungai(kawa) 本:buku(hon)')]]];
+SETS.kanji=[['Angka dan uang',[W('一:satu(ichi) 二:dua(ni) 三:tiga(san) 四:empat(yon) 五:lima(go)'),W('六:enam(roku) 七:tujuh(nana) 八:delapan(hachi) 九:sembilan(kyuu) 十:sepuluh(juu)'),W('百:seratus(hyaku) 千:seribu(sen) 万:sepuluh_ribu(man) 円:yen(en)')]],['Hari dan waktu',[W('日:matahari(hi) 月:bulan(tsuki) 火:api(hi) 水:air(mizu) 木:pohon(ki)'),W('金:emas/uang(kane) 土:tanah(tsuchi) 年:tahun(toshi) 時:waktu/jam(toki) 分:menit/bagian(fun)'),W('半:setengah(han) 間:antara(aida) 週:minggu(shuu) 毎:setiap(mai) 今:sekarang(ima)'),W('午:siang(go) 前:depan/sebelum(mae) 後:belakang/sesudah(ato) 先:lebih_dulu(saki) 夕:sore(yuu)'),W('何:apa(nani)')]],['Orang dan tubuh',[W('人:orang(hito) 子:anak(ko) 女:perempuan(onna) 男:laki-laki(otoko) 父:ayah(chichi)'),W('母:ibu(haha) 友:teman(tomo) 王:raja(ou) 口:mulut(kuchi) 目:mata(me)'),W('耳:telinga(mimi) 手:tangan(te) 足:kaki(ashi) 力:tenaga(chikara) 名:nama(na)')]],['Alam',[W('山:gunung(yama) 川:sungai(kawa) 田:sawah(ta) 天:langit(ten) 空:angkasa(sora)'),W('雨:hujan(ame) 気:udara/energi(ki) 石:batu(ishi) 花:bunga(hana) 草:rumput(kusa)'),W('竹:bambu(take) 林:hutan_kecil(hayashi) 森:hutan_lebat(mori) 犬:anjing(inu) 虫:serangga(mushi)'),W('貝:kerang(kai) 魚:ikan(sakana)')]],['Arah, ukuran, dan warna',[W('上:atas(ue) 下:bawah(shita) 中:tengah/dalam(naka) 外:luar(soto) 左:kiri(hidari)'),W('右:kanan(migi) 東:timur(higashi) 西:barat(nishi) 南:selatan(minami) 北:utara(kita)'),W('大:besar(ookii) 小:kecil(chiisai) 高:tinggi/mahal(takai) 安:murah(yasui) 長:panjang(nagai)'),W('新:baru(atarashii) 古:lama/usang(furui) 多:banyak(ooi) 少:sedikit(sukunai) 白:putih(shiro)'),W('赤:merah(aka) 青:biru(ao)')]],['Sekolah, tempat, dan benda',[W('学:belajar(gaku) 校:sekolah(kou) 本:buku(hon) 文:kalimat(bun) 字:huruf(ji)'),W('正:benar(tadashii) 国:negara(kuni) 会:bertemu(au) 社:perusahaan(sha) 店:toko(mise)'),W('駅:stasiun(eki) 道:jalan(michi) 町:kota_kecil(machi) 村:desa(mura) 車:mobil(kuruma)'),W('電:listrik(den) 玉:bola/permata(tama) 糸:benang(ito) 音:bunyi(oto) 早:cepat/pagi(hayai)'),W('生:hidup/lahir(sei)')]],['Kata kerja',[W('見:melihat(miru) 聞:mendengar(kiku) 言:berkata(iu) 話:berbicara(hanasu) 語:bahasa(go)'),W('読:membaca(yomu) 書:menulis(kaku) 行:pergi(iku) 来:datang(kuru) 出:keluar(deru)'),W('入:masuk(hairu) 立:berdiri(tatsu) 休:istirahat(yasumu) 食:makan(taberu) 飲:minum(nomu)'),W('買:membeli(kau)')]]];
+SETS.hira.push(['Tanda khusus',[W('っ:dobel_konsonan')]]);SETS.kata.push(['Tanda khusus',[W('ッ:dobel_konsonan ー:bunyi_panjang')]],['Katakana tambahan (kata serapan)',['ファ:fa フィ:fi フェ:fe フォ:fo フュ:fyu','ティ:ti ディ:di トゥ:tu ドゥ:du デュ:dyu','ウィ:wi ウェ:we ウォ:wo シェ:she ジェ:je','チェ:che ツァ:tsa ツェ:tse ツォ:tso イェ:ye','ヴ:vu ヴァ:va ヴィ:vi ヴェ:ve ヴォ:vo'].map(W)]);
 const VOC=[['Sapaan',W('おはよう:selamat_pagi こんにちは:selamat_siang こんばんは:selamat_malam ありがとう:terima_kasih すみません:permisi/maaf さようなら:selamat_tinggal')],['Keluarga',W('おかあさん:ibu おとうさん:ayah あね:kakak_perempuan あに:kakak_laki-laki いもうと:adik_perempuan おとうと:adik_laki-laki')],['Benda',W('ほん:buku いす:kursi つくえ:meja かばん:tas くるま:mobil でんわ:telepon')],['Makanan',W('ごはん:nasi みず:air おちゃ:teh さかな:ikan にく:daging たまご:telur')],['Kalimat',W('わたしはがくせいです:saya_adalah_pelajar これはなんですか:ini_apa? いくらですか:berapa_harganya? トイレはどこですか:toilet_di_mana?')]];
 const ALL={};[...Object.values(SETS).flatMap(s=>s.flatMap(g=>g[1].flat())),...VOC.flatMap(v=>v[1])].forEach(([c,r])=>ALL[c]=r.replace(/_/g,' '));
 let S={srs:{},xp:0,coin:0,own:[],hat:'',name:'Kiko',sound:true,romaji:true,theme:'',day:'',today:0,streak:0,last:'',rev:0,best:0};
 try{Object.assign(S,JSON.parse(localStorage.kkana||'{}'))}catch(e){}
+const clean=t=>String(t??'').replace(/[<>&"'`\\]/g,'').trim().slice(0,80);
+const BUILTIN=new Set(Object.keys(ALL));
+function loadCustom(){S.custom=(Array.isArray(S.custom)?S.custom:[]).map(x=>({j:clean(x?.j),a:clean(x?.a)})).filter(x=>x.j&&x.a&&!BUILTIN.has(x.j));Object.keys(ALL).forEach(k=>{if(!BUILTIN.has(k))delete ALL[k]});S.custom.forEach(x=>ALL[x.j]=x.a)}
+loadCustom();
 let doc=null,sync='Tersimpan di browser ini',wt;
 const local=()=>{try{localStorage.kkana=JSON.stringify(S)}catch(e){}};
 const push=()=>{clearTimeout(wt);if(doc)wt=setTimeout(()=>doc.set(JSON.parse(JSON.stringify(S))).then(()=>sync='Tersimpan ke akun').catch(()=>sync='Gagal simpan ke akun, masih aman di browser'),1500)};
@@ -62,7 +67,15 @@ const fox=()=>`<div class="big">${S.hat}<br>🦊</div>`;
 const bar=(a,b)=>`<div class="bar"><i style="width:${Math.min(100,a/b*100)}%"></i></div>`;
 const btn=(t,a,c='wide')=>`<button class="${c}" onclick="${a}">${t}</button>`;
 const NAV={statistik:'Statistik',talk:'Talk',belajar:'Belajar',ulang:'Ulangan',huruf:'Huruf',kata:'Kata',balap:'Balap rubah',toko:'Toko',profil:'Akun',atur:'Pengaturan'};
-function go(p){clearInterval(timer);Q=null;page=p;draw()}
+let note='';
+function addWord(j,a){j=clean(j);a=clean(a);
+if(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(j)||!a)note='Isi tulisan Jepang dan artinya.';
+else if(ALL[j])note=j+' sudah ada, tidak disimpan lagi.';
+else{S.custom.push({j,a});ALL[j]=a;save();note=j+' tersimpan di menu Kata.'}
+draw()}
+function delWord(i){const[x]=S.custom.splice(i,1);delete ALL[x.j];delete S.srs[x.j];note=x.j+' dihapus.';save();draw()}
+const mine=()=>S.custom.map(x=>[x.j,x.a]);
+function go(p){micKill();note='';clearInterval(timer);Q=null;page=p;draw()}
 function cards(rows,n){return `<div class="grid" style="--n:${n}">`+rows.flat().map(([c,r])=>`<button class="k ${S.srs[c]?.lv>1?'done':''}" onclick="say('${c}')">${c}<small>${S.romaji||S.srs[c]?r.replace(/_/g,' '):'?'}</small></button>`).join('')+'</div>'}
 function nextRow(set){return SETS[set].flatMap(g=>g[1]).find(r=>r.some(([c])=>!S.srs[c]))}
 function learn(list){if(!list)return;Q={list:list.map(x=>x[0]),i:0,mode:'study'};draw()}
@@ -76,7 +89,7 @@ const q=Q;setTimeout(()=>{if(Q!==q)return;Q.queue.shift();if(!ok)Q.queue.push(c)
 function finish(){if(S.day!==td()){S.day=td();S.today=0;S.rev=0}if(S.last!==td()){S.streak=S.last===td(1)?S.streak+1:1;S.last=td()}Q.review?S.rev++:S.today++;Q.mode='end';save()}
 function session(){if(Q.mode==='study'){const c=Q.list[Q.i];setTimeout(()=>say(c),100);return `<div class="box"><div class="big">${c}</div><h2>${ALL[c]}</h2>${btn('🔊 Dengar',`say('${c}')`)}${btn(Q.i<Q.list.length-1?'Lanjut':'Mulai kuis',`Q.i<Q.list.length-1?(Q.i++,draw()):quiz(Q.list)`,'wide pri')}</div>`}
 if(Q.mode==='end')return `<div class="box">${fox()}<h2>Sesi selesai</h2><h3>${Q.list.length} materi, ${Q.wrong} kali salah</h3>${btn('Kembali','go(page)','wide pri')}</div>`;
-const c=Q.queue[0],type=S.srs[c]?.lv>1&&KANA.has(c);
+const c=Q.queue[0],type=S.srs[c]?.lv>1&&KANA.has(c)&&/^[a-z]+$/.test(ALL[c]);
 const opts=mix([ALL[c],...mix([...new Set(Object.keys(ALL).filter(k=>(k.length>4)===(c.length>4)).map(k=>ALL[k]))].filter(x=>x!==ALL[c])).slice(0,3)]);
 return `<div class="row">${bar(Q.n,Q.n+Q.queue.length)}${btn('Keluar','go(page)','')}</div><div class="box"><div class="big" style="font-size:${c.length>4?'2rem':'5rem'}">${c}</div>`+
 (type?`<input id="in" placeholder="Ketik cara bacanya" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')answer(this.value)">${btn('Cek',"answer($('#in').value)",'wide pri')}`:opts.map(o=>`<button class="wide" onclick="answer(this.textContent)">${o}</button>`).join(''))+'<div id="fb"></div></div>'}
@@ -85,10 +98,10 @@ huruf(){const all=SETS[tab].flatMap(g=>g[1].flat()),open=learned('hira').length>
 return `<h1>Huruf</h1><div class="row box">${[['hira','Hiragana'],['kata','Katakana'],['kanji',(open?'':'🔒 ')+'Kanji']].map(([k,t])=>`<button class="${tab===k?'on':''}" ${k==='kanji'&&!open?'disabled title="Pelajari 20 hiragana dulu"':''} onclick="tab='${k}';draw()">${t}</button>`).join('')}</div>
 <div class="row box">Dikuasai ${bar(all.filter(([c])=>S.srs[c]?.lv>1).length,all.length)} ${all.filter(([c])=>S.srs[c]?.lv>1).length}/${all.length}</div>
 ${n?btn('Pelajari '+n.map(x=>x[0]).join(' '),'learn(nextRow(tab))','wide pri'):''}${tab!=='kanji'?btn('Sudah hafal? Tes lewati kana','skip()'):''}
-`+SETS[tab].map(([t,g])=>`<h3>${t}</h3>`+cards(g,g[0].length===3&&g[1].length===3?3:5)).join('')},
+`+SETS[tab].map(([t,g])=>`<h3>${t}</h3>`+cards(g,g[0].length===3&&g[1]?.length===3?3:5)).join('')},
 belajar(){return '<h1>Jalur belajar</h1>'+[['Hiragana','hira'],['Katakana','kata'],['Kanji','kanji']].map(([t,k],i)=>{const a=learned(k).length,b=SETS[k].flatMap(g=>g[1].flat()).length,lock=i&&learned('hira').length<20;return `<div class="box"><h3>${i+1}. ${t}</h3><div class="row">${bar(a,b)} ${a}/${b}</div><button class="wide pri" ${lock?'disabled':''} onclick="tab='${k}';learn(nextRow('${k}'))">${lock?'Terkunci: 20 hiragana dulu':'Lanjutkan'}</button></div>`}).join('')},
 ulang(){const d=due();return `<h1>Ulangan</h1><div class="box">${fox()}<h3>${d.length?d.length+' materi perlu diulang':'Belum ada yang perlu diulang'}</h3>${d.length?btn('Mulai ulangan','quiz(due().slice(0,20),1)','wide pri'):''}</div>`},
-kata(){return '<h1>Kata</h1>'+VOC.map(([t,v],i)=>`<h3>${t}</h3>${cards(v,2)}${btn('Pelajari '+t.toLowerCase(),`learn(VOC[${i}][1])`,'wide pri')}`).join('')},
+kata(){return `<h1>Kata</h1><div class="box"><b>Tambah kata atau kalimat sendiri</b><input id="nj" maxlength="80" placeholder="Tulisan Jepang, mis. ねこ"><input id="na" maxlength="80" placeholder="Artinya, mis. kucing">${btn('Simpan',"addWord($('#nj').value,$('#na').value)",'wide pri')}<p>${esc(note)}</p></div>`+(S.custom.length?`<h3>Kataku (${S.custom.length})</h3>${cards(mine(),2)}${btn('Pelajari kataku','learn(mine())','wide pri')}<div class="box">${S.custom.map((x,i)=>`<div class="row"><span>${x.j} (${x.a})</span>${btn('Hapus',`delWord(${i})`,'')}</div>`).join('')}</div>`:'')+VOC.map(([t,v],i)=>`<h3>${t}</h3>${cards(v,2)}${btn('Pelajari '+t.toLowerCase(),`learn(VOC[${i}][1])`,'wide pri')}`).join('')},
 balap(){return `<h1>Balap rubah</h1><div class="box"><p>Jawab 10 huruf sebelum rubah liar sampai garis akhir (30 detik). Menang dapat 30 koin.</p>Kamu ${bar(0,10)}Lawan ${bar(0,10)}<div id="race">${btn('Mulai balapan','race()','wide pri')}</div></div>`},
 toko(){return `<h1>Toko</h1><div class="box">${fox()}<h3>Koin: ${S.coin}</h3></div>`+W('🎀:40 🧢:80 🎩:150 👑:300').map(([h,p])=>btn(`${h} ${S.own.includes(h)?(S.hat===h?'Dipakai':'Pakai'):p+' koin'}`,`buy('${h}',${p})`)).join('')},
 profil(){return `<h1>Profil</h1><div class="box">${fox()}<input aria-label="Nama rubah" maxlength="14" value="${S.name.replace(/[<>"&]/g,'')}" onchange="S.name=this.value;save();draw()"><p>XP: ${S.xp}<br>Runtun: ${S.streak} hari<br>Sudah dipelajari: ${Object.keys(S.srs).length}<br>Rekor balapan: ${S.best}/10</p></div>`},
@@ -100,7 +113,7 @@ next();timer=setInterval(()=>{bot++;paint();if(bot>=10)end(0)},3000)}
 function buy(h,p){if(!S.own.includes(h)){if(S.coin<p)return;S.coin-=p;S.own.push(h)}S.hat=h;save();draw()}
 function flip(k){S[k]=!S[k];save();draw()}
 function theme(){const d=document.documentElement;S.theme=(d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))==='dark'?'light':'dark';d.dataset.theme=S.theme;save()}
-function restore(){try{const o=JSON.parse($('#code').value);if(!o.srs)throw 0;Object.assign(S,o);save();draw()}catch(e){$('#msg').textContent='Kode tidak valid. Tempel kode cadangan secara utuh.'}}
+function restore(){try{const o=JSON.parse($('#code').value);if(!o.srs)throw 0;Object.assign(S,o);loadCustom();save();draw()}catch(e){$('#msg').textContent='Kode tidak valid. Tempel kode cadangan secara utuh.'}}
 function side(){const t=S.day===td()?S.today:0,r=S.day===td()?S.rev:0,ev=Math.min(10,Object.values(S.srs).filter(s=>s.lv>1).length);
 $('aside').innerHTML=`<div class="box row">🔥 ${S.streak} ⚡ ${S.xp} 🪙 ${S.coin}</div><div class="box"><b>Target hari ini</b><div class="row">${bar(t,S.goal||4)}</div>${t} dari ${S.goal||4} pelajaran</div><div class="box"><b>Event akhir tahun</b><div class="row">${bar(ev,10)}</div>${ev}/10 huruf atau kata dikuasai, sampai 31 Des<br>${t?'✅':'⬜'} Sesi baru ${t>=(S.goal||4)?'✅':'⬜'} Target ${r?'✅':'⬜'} Ulangan</div><div class="box"><b>Ulangan</b><br>${due().length||'Belum ada'} yang perlu diulang</div><div class="box">${fox()}<h3 id="nm"></h3>Siap lanjut pelajaran hari ini?</div>`;$('#nm').textContent=S.name}
 function draw(){$('nav').innerHTML='<h2>Kitsune Kana</h2>'+Object.entries(NAV).map(([k,t])=>`<button class="${page===k?'on':''}" onclick="go('${k}')">${t}</button>`).join('');$('main').innerHTML=Q?session():VIEW[page]();side();$('#in')?.focus()}
@@ -125,21 +138,47 @@ function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i
 function check(){heard='Mendengarkan...';draw();listen(list=>{const t=norm(target),sc=Math.max(...list.map(x=>{const y=norm(x);return Math.round(100*(1-dist(t,y)/Math.max(t.length,y.length,1)))}));
 log(0,3);if(sc>=80){S.xp+=5;log(5,3)}save();heard=`Terdengar: ${list[0]}. Cocok ${sc}%. ${sc>=80?'Bagus!':'Dengarkan contohnya, ucapkan pelan per suku kata.'}`;if(page==='talk'&&!Q)draw()})}
 const PROXY='https://kitsune-ai.jalmorohadi.workers.dev';
-async function gemini(prompt){let r;try{r=await fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})})}
+async function gemini(prompt,coba=0){let r;try{r=await fetch(PROXY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})})}
 catch(e){throw new Error('Tidak bisa menghubungi server AI. Cek internet dan alamat ASAL di Worker.')}
+if(r.status===503){if(coba<2){await new Promise(f=>setTimeout(f,2000*(coba+1)));return gemini(prompt,coba+1)}throw new Error('Server Gemini lagi penuh (503). Tunggu sebentar, lalu kirim lagi.')}
+if(!r.ok&&r.status===400){const x=await r.json().catch(()=>null);throw new Error('Server AI menolak (kode 400): '+(x?.error?.message||'tanpa keterangan'))}
 if(!r.ok)throw new Error(r.status===429?'Kuota gratis lagi habis. Coba lagi nanti.':r.status===403?'Ditolak (403). Cek alamat ASAL di Worker dan kunci Gemini.':'Server AI menolak (kode '+r.status+').');
 const d=await r.json();return JSON.parse(d.candidates[0].content.parts.map(p=>p.text||'').join(''))}
-async function send(text){text=text.trim();if(!text||busy)return;chat.push({me:1,text});busy=1;draw();
-try{const prompt=(`Kamu guru bahasa Jepang yang ramah untuk pemula (N5) asal Indonesia. Lanjutkan obrolan dengan kalimat Jepang pendek. Jika pesan terakhir murid salah, koreksi singkat dalam bahasa Indonesia, jika benar isi koreksi dengan "". Balas HANYA JSON {"jp":"","romaji":"","arti":"","koreksi":""}.\nObrolan:\n`+chat.filter(m=>!m.err).slice(-10).map(m=>(m.me?'Murid: ':'Guru: ')+m.text).join('\n'));
-const o=await gemini(prompt);
+let mic=null,draft='',micMsg='',t0=0;
+function paintMic(){const b=$('#mic');if(!b)return;b.textContent=mic?'⏹ Selesai bicara':'🎤 Bicara';b.classList.toggle('on',!!mic);$('#micmsg').textContent=mic?'Merekam. Jeda tidak apa-apa.':micMsg}
+function micStart(){if(mic)return;if(!SR){micMsg='Browser ini tidak mendukung mikrofon. Pakai Chrome atau Edge.';return paintMic()}
+window.speechSynthesis?.cancel();rec?.abort();micMsg='';const m=mic={on:1,base:draft};
+const run=()=>{const r=m.r=new SR();r.lang='ja-JP';r.continuous=!/Android/i.test(navigator.userAgent);r.interimResults=true;
+r.onresult=e=>{if(mic!==m)return;draft=(m.base+[...e.results].map(x=>x[0].transcript).join('')).slice(0,300);const i=$('#say');if(i)i.value=draft};
+r.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted'){m.on=0;micMsg=e.error==='not-allowed'?'Mikrofon tidak diizinkan.':'Mikrofon berhenti ('+e.error+'). Coba lagi.'}};
+r.onend=()=>{if(mic!==m)return;m.base=draft;if(m.on){try{return run()}catch(e){}}mic=null;paintMic()};
+r.start()};
+try{run()}catch(e){mic=null;micMsg='Mikrofon gagal dimulai.'}paintMic()}
+function micStop(){if(!mic)return;mic.on=0;mic.r.stop()}
+function micKill(){if(!mic)return;const r=mic.r;mic=null;r.abort();paintMic()}
+function micDown(e){if(e.button)return;if(mic)return micStop();t0=Date.now();micStart();
+const up=()=>{removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(Date.now()-t0>500)micStop()};addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+const lengkap=o=>o&&['jp','romaji','arti'].every(k=>typeof o[k]==='string'&&o[k].trim());
+async function send(text){text=text.trim().slice(0,300);if(!text||busy)return;micKill();draft='';chat.push({me:1,text});busy=1;draw();
+try{const prompt=`Kamu guru bahasa Jepang yang ramah untuk orang Indonesia. Obrolkan topik apa saja yang diangkat murid, pakai kosakata dan kalimat yang alami dan beragam, sesuaikan tingkat dengan kemampuan murid (awali dari N5), jangan mengulang pola kalimat yang sama.
+Balas HANYA JSON {"jp":"","romaji":"","arti":"","koreksi":""}. Keempatnya WAJIB diisi di setiap balasan:
+jp = balasanmu dalam bahasa Jepang, 1 sampai 3 kalimat. Tetap isi walaupun murid salah atau bertanya dalam bahasa Indonesia.
+romaji = cara baca jp.
+arti = terjemahan lengkap jp dalam bahasa Indonesia.
+koreksi = dalam bahasa Indonesia: jika pesan terakhir murid salah, tulis kalimat yang benar beserta alasannya; jika benar, tulis bahwa sudah benar; jika murid bertanya, jawab pertanyaannya di sini.
+Obrolan:
+`+chat.filter(m=>!m.err).slice(-10).map(m=>(m.me?'Murid: ':'Guru: ')+m.text.slice(0,300)).join('\n');
+let o=await gemini(prompt);
+if(!lengkap(o))o=await gemini(prompt+'\nPENTING: jp, romaji, dan arti tidak boleh kosong.');
+if(!lengkap(o))throw new Error('Jawaban guru tidak lengkap. Kirim lagi.');
 chat.push({text:o.jp,o});say(o.jp)}catch(e){chat.push({err:1,text:'AI tidak bisa dipakai saat ini. '+(e?.message||'')})}
 busy=0;if(page==='talk'&&!Q)draw()}
-VIEW.talk=()=>`<h1>Talk</h1><div class="box"><b>Latihan pelafalan</b><select onchange="target=this.value;heard='';draw()">${['あ','い','う','え','お',...VOC.flatMap(v=>v[1].map(x=>x[0]))].map(c=>`<option value="${c}" ${c===target?'selected':''}>${c} (${esc(ALL[c])})</option>`).join('')}</select><div class="row">${btn('Dengar contoh','say(target)','')}${btn('Rekam ucapanku','check()','pri')}</div><p>${esc(heard)}</p></div>
-<div class="box"><b>Ngobrol dengan guru</b>${chat.map((m,i)=>`<p class="msg"><b>${m.me?'Kamu':'Guru'}:</b> ${esc(m.text)}${m.o?`\n${esc(m.o.romaji)}\n${esc(m.o.arti)}${m.o.koreksi?'\nKoreksi: '+esc(m.o.koreksi):''}\n<button onclick="say(chat[${i}].text)">Putar</button>`:''}</p>`).join('')||'<p>Sapa dengan こんにちは, atau tulis pertanyaan dalam bahasa Indonesia.</p>'}${busy?'<p>Guru sedang menjawab...</p>':''}
-<input id="say" placeholder="Tulis pesan" onkeydown="if(event.key==='Enter')send(this.value)"><div class="row">${btn('Bicara',"listen(l=>send(l[0]))",'')}${btn('Kirim',"send($('#say').value)",'pri')}</div></div>`;
+VIEW.talk=()=>`<h1>Talk</h1><div class="box"><b>Latihan pelafalan</b><select onchange="target=this.value;heard='';draw()">${['あ','い','う','え','お',...VOC.flatMap(v=>v[1].map(x=>x[0])),...S.custom.map(x=>x.j)].map(c=>`<option value="${c}" ${c===target?'selected':''}>${c} (${esc(ALL[c])})</option>`).join('')}</select><div class="row">${btn('Dengar contoh','say(target)','')}${btn('Rekam ucapanku','check()','pri')}</div><p>${esc(heard)}</p></div>
+<div class="box"><b>Ngobrol dengan guru</b>${chat.map((m,i)=>`<p class="msg"><b>${m.me?'Kamu':'Guru'}:</b> ${esc(m.text)}${m.o?`\n${esc(m.o.romaji)}\nArti: ${esc(m.o.arti)}\nKoreksi: ${esc(m.o.koreksi||'Tidak ada koreksi.')}\n<button onclick="say(chat[${i}].text)">Putar</button> <button onclick="addWord(chat[${i}].o.jp,chat[${i}].o.arti)">Simpan kalimat</button>`:''}</p>`).join('')||'<p>Sapa dengan こんにちは, atau tulis pertanyaan dalam bahasa Indonesia.</p>'}${busy?'<p>Guru sedang menjawab...</p>':''}<p>${esc(note)}</p>
+<input id="say" maxlength="300" placeholder="Tulis pesan" value="${esc(draft)}" oninput="draft=this.value;if(mic)mic.base=this.value" onkeydown="if(event.key==='Enter'&&!event.isComposing)send(this.value)"><div class="row"><button id="mic" class="${mic?'on':''}" style="touch-action:none;user-select:none;-webkit-user-select:none" oncontextmenu="return false" onpointerdown="micDown(event)" onclick="if(event.detail===0)mic?micStop():micStart()">${mic?'⏹ Selesai bicara':'🎤 Bicara'}</button>${btn('Kirim',"send($('#say').value)",'pri')}</div><p id="micmsg">${esc(mic?'Merekam. Jeda tidak apa-apa.':micMsg)}</p><small>Tahan tombol lalu lepas, atau ketuk sekali untuk mengunci dan ketuk lagi untuk selesai. Pesan baru terkirim setelah kamu tekan Kirim.</small></div>`;
 (async()=>{try{const [db,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);if(!db||!u)return;
 const d=db.doc('data/users/'+await u.id()),snap=await d.get();const x=snap.exists?snap.data():null;if(!x&&snap.metadata?.fromCache)return;
-if(x&&(x.xp>S.xp||(x.xp===S.xp&&(x.t||0)>=(S.t||0)))){Object.assign(S,JSON.parse(JSON.stringify(x)));local()}
+if(x&&(x.xp>S.xp||(x.xp===S.xp&&(x.t||0)>=(S.t||0)))){Object.assign(S,JSON.parse(JSON.stringify(x)));loadCustom();local()}
 doc=d;sync='Tersimpan ke akun';push();if(!Q&&page!=='balap'&&!document.activeElement?.matches('input,textarea'))draw()}catch(e){}})();
 if(S.theme)document.documentElement.dataset.theme=S.theme;draw();
 </script></body></html>
